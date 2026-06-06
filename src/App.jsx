@@ -34,6 +34,7 @@ export default function App() {
         {
           id: flyId,
           gradient: product.gradient,
+          image: product.image,
           start: {
             x: sourceRect.left + sourceRect.width / 2 - 28,
             y: sourceRect.top + sourceRect.height / 2 - 28,
@@ -114,7 +115,12 @@ export default function App() {
             }}
             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
             onAnimationComplete={() => handleFlyComplete(flyer.id)}
-            style={{ background: flyer.gradient }}
+            style={{
+              background: flyer.gradient,
+              backgroundImage: flyer.image ? `url(${flyer.image})` : undefined,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }}
             className="pointer-events-none fixed left-0 top-0 z-[80] h-14 w-14 rounded-full shadow-soft-lg"
           />
         ))}

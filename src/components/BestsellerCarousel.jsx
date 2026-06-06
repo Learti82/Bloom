@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { products } from '../data/products'
 import { ArrowLeftIcon, ArrowRightIcon } from './Icons'
+import ProductImage from './ProductImage'
 
 export default function BestsellerCarousel({ onAddToCart }) {
   const scrollRef = useRef(null)
@@ -71,8 +72,13 @@ function CarouselCard({ product, onAddToCart }) {
       <div
         ref={imageRef}
         className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl shadow-soft"
-        style={{ background: product.gradient }}
       >
+        <ProductImage
+          src={product.image}
+          alt={product.name}
+          gradient={product.gradient}
+          className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105"
+        />
         <span className="absolute left-4 top-4 rounded-full bg-cream/70 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-brown-light backdrop-blur-sm">
           Bestseller
         </span>

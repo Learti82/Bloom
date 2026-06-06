@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { categories } from '../data/products'
+import ProductImage from './ProductImage'
 
 export default function CategoryStrip() {
   return (
@@ -31,11 +32,16 @@ export default function CategoryStrip() {
                 whileHover={{ scale: 1.06 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 20 }}
                 className="relative aspect-square w-32 overflow-hidden rounded-full shadow-soft sm:w-40 md:w-44"
-                style={{ background: cat.gradient }}
               >
+                <ProductImage
+                  src={cat.image}
+                  alt={cat.name}
+                  gradient={cat.gradient}
+                  className="absolute inset-0 h-full w-full"
+                />
                 {/* Color tint overlay on hover */}
                 <span
-                  className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  className="absolute inset-0 z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   style={{ backgroundColor: cat.tint }}
                 />
               </motion.div>

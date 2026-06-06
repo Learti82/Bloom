@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { heroImage } from '../data/products'
 
 const container = {
   hidden: {},
@@ -15,7 +16,7 @@ const item = {
 export default function Hero() {
   return (
     <section id="top" className="relative min-h-screen w-full overflow-hidden">
-      {/* Editorial image placeholder (gradient) */}
+      {/* Editorial photograph with a soft gradient base (fallback) */}
       <div
         className="absolute inset-0"
         style={{
@@ -23,6 +24,12 @@ export default function Hero() {
             'radial-gradient(120% 90% at 80% 10%, #EAF1E8 0%, #FDF8F3 45%), linear-gradient(160deg, #FDF8F3 0%, #F6ECE0 60%, #EDDBC8 100%)',
         }}
       />
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-40"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      />
+      {/* Cream wash to keep the headline legible over the photo */}
+      <div className="absolute inset-0 bg-gradient-to-r from-cream via-cream/70 to-cream/30" />
       {/* Soft organic blobs */}
       <motion.div
         animate={{ y: [0, -24, 0], scale: [1, 1.05, 1] }}

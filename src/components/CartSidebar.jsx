@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { CloseIcon, PlusIcon, MinusIcon, BagIcon } from './Icons'
+import ProductImage from './ProductImage'
 
 export default function CartSidebar({ open, onClose, items, onInc, onDec, onRemove }) {
   const subtotal = items.reduce((sum, it) => sum + it.price * it.qty, 0)
@@ -59,9 +60,11 @@ export default function CartSidebar({ open, onClose, items, onInc, onDec, onRemo
                         transition={{ duration: 0.3 }}
                         className="flex gap-4"
                       >
-                        <div
-                          className="h-20 w-20 shrink-0 rounded-xl shadow-soft"
-                          style={{ background: item.gradient }}
+                        <ProductImage
+                          src={item.image}
+                          alt={item.name}
+                          gradient={item.gradient}
+                          className="h-20 w-20 shrink-0 overflow-hidden rounded-xl shadow-soft"
                         />
                         <div className="flex flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">

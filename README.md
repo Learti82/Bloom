@@ -20,6 +20,9 @@ Soft, minimal, light theme with an *organic luxury* design direction
   sidebar, fly-to-cart)
 - `useState` for cart logic
 - All dummy data — 12 hardcoded products
+- Real product photography hotlinked from [Pexels](https://www.pexels.com)
+  (free to use, no attribution required), with the warm gradients kept as an
+  automatic fallback if an image fails to load
 
 ## Features
 
